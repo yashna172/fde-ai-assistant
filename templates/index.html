@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FDE Knowledge Assistant</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 850px; margin: 48px auto; padding: 0 20px; background: #f4f7fb; color: #17243a; }
+    main { background: white; padding: 32px; border-radius: 14px; box-shadow: 0 8px 28px rgba(20,40,70,.08); }
+    textarea { width: 100%; min-height: 120px; padding: 12px; box-sizing: border-box; border: 1px solid #c8d3e0; border-radius: 8px; font: inherit; }
+    button { margin-top: 14px; background: #145b78; color: white; border: 0; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+    .answer, .error { margin-top: 24px; padding: 16px; border-radius: 8px; white-space: pre-wrap; }
+    .answer { background: #eaf6f2; border-left: 4px solid #26966f; }
+    .error { background: #fff1ef; border-left: 4px solid #d15b4d; }
+    .hint { color: #5e6c80; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>FDE Knowledge Assistant</h1>
+    <p class="hint">Ask a question about application engineering, cloud, APIs, or DevOps.</p>
+    <form method="post" action="/ask">
+      <label for="prompt"><strong>Your question</strong></label>
+      <textarea id="prompt" name="prompt" placeholder="For example: Explain the difference between a container image and a container." required>{{ prompt or '' }}</textarea>
+      <button type="submit">Ask Gemini</button>
+    </form>
+    {% if error %}<div class="error"><strong>Something needs attention</strong><br>{{ error }}</div>{% endif %}
+    {% if answer %}<section class="answer"><h2>Gemini response</h2>{{ answer }}</section>{% endif %}
+  </main>
+</body>
+</html>
